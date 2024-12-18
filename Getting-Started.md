@@ -17,6 +17,25 @@ val bytes: pack.createZip() // (ByteArray)
 
 You can then hash and send this byte array to clients!
 
+## Where do my resources come from?
+
+Resources are loaded from data packs(!?).
+
+You can either
+
+- Directly place resources in your `src/main/resources`
+- Load built-in data packs to organise different sets of assets (Fabric API's `ResourceManagerHelper#registerBuiltinResourcePack`)
+- Load packs through the world `datapacks` folder
+
+### File Structure
+
+Resources are nested in a `packin_resources` folder. This comes just after the namespace, to prevent resources being loaded as other resource types by default.
+
+For example:
+
+- `mod_id:sounds/example_sound.ogg` is stored in `data/mod_id/packin_resources/sounds/example_sound.ogg`
+- `mod_id:font/example_font.ttf` is stored in `data/mod_id/packin_resources/font/example_font.ttf`
+
 ## Providers
 
 **Resource providers** are how data is added to a Packin pack. You can view all available providers [here](https://github.com/mcbrawls/packin/tree/latest/src/main/kotlin/net/mcbrawls/packin/resource/provider).
